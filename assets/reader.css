@@ -1,0 +1,53 @@
+html {scroll-padding-top:58px}
+body {padding-top:46px}
+.back {inset:0}
+nav {position:fixed;top:0;left:0;right:0;max-width:900px;margin:auto;z-index:1000;background:#1a1a1a;color:white;display:flex;align-items:center;font: bold 15px Arial,sans-serif;box-shadow:0 2px 5px #0006}
+nav a:any-link,nav summary {display:block;color:white;cursor:pointer;padding:14px 13px;line-height:18px;text-decoration:none;list-style:none}
+nav summary::-webkit-details-marker {display:none}
+nav summary::after {content:' ▾';color:#ffb36b}
+nav details[open]>summary::after {content:' ▴'}
+nav .home:any-link {color:#ffb36b}
+nav a:hover,nav summary:hover,nav [open]>summary,nav a[aria-current] {color:#ffb36b;background:#333}
+nav :focus-visible {outline:2px solid #ffb36b;outline-offset:-3px}
+nav .step {font-size:21px}
+#prev {margin-left:auto}
+nav .step[aria-disabled] {color:#888;cursor:default}
+.panel-list {position:absolute;top:100%;left:0;right:0;max-height:calc(100dvh - 65px);overflow:auto;overscroll-behavior:contain;background:#222;padding:8px 12px;box-shadow:0 4px 5px #0005}
+.panel-list a,.panel-list summary {padding:10px 12px;font:16px/1.4 Arial,sans-serif}
+.chapter {position:relative;border-block:1px solid #444}
+.chapter>a:any-link {padding-right:145px;font-weight:bold}
+.chapter summary {position:absolute;right:0;top:0;color:#ffb36b;font-size:14px}
+.chapter details a {padding-left:28px}
+.mobile {display:none}
+main a[id]:empty {display:inline-block;width:0;height:1px;vertical-align:top}
+main>img.title {display:block;margin:0 auto 30px}
+main .formula {max-width:100%}
+@media(max-width:780px){
+ nav .pdf {display:none}
+ nav a:any-link,nav summary {padding-inline:10px}
+}
+@media(max-width:655px){
+ .mobile {display:block;color:white;font:inherit;border:none;background:transparent;padding:14px;line-height:18px}
+ nav .menu {display:none}
+ nav.expanded {flex-wrap:wrap}
+ nav.expanded .menu {display:block;order:5;width:100%}
+ nav.expanded {max-height:95dvh;overflow:auto;overscroll-behavior:contain}
+ .panel-list {position:static;max-height:none;padding:0 6px}
+ .chapter>a:any-link {padding-right:118px}
+ main section {padding:18px 16px 35px;min-height:0;overflow-wrap:anywhere}
+ main h1,main h1.title {font-size:clamp(22px,6vw,32px)}
+ main h2 {font-size:24px}
+ main .dtm-right,main .dtm-right60 {width:100%;float:none;margin:12px 0}
+ main ol,main ul {padding-left:24px}
+ main .tm {margin-inline:0;padding-left:28px}
+ main div.formula,main table:not(.formula) {display:block;overflow-x:auto;max-width:100%}
+ main span.formula {white-space:normal}
+}
+@media print {nav,.back {display:none}body {padding:0}main section {border:none;min-height:0}}
+main img {height:auto}
+nav .step[aria-disabled] {display:block;padding:14px 13px;line-height:18px}
+@media (max-width:780px) {nav .step[aria-disabled] {padding-inline:10px}}
+@media (max-width:655px) {
+ nav:not(:has(.mobile)) {flex-wrap:wrap}
+ nav:not(:has(.mobile)) .menu {display:block}
+}
