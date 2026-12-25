@@ -62,3 +62,7 @@ nav .step[aria-disabled] {display:block;padding:14px 13px;line-height:18px}
 @media(max-width:360px){
  nav a:any-link,nav .step[aria-disabled],.mobile {padding-inline:7px}
 }
+.map-key {font: 16px/1.45 Arial,sans-serif; text-align:left; margin:8px 0 14px}
+.map-key summary {cursor:pointer;color:#164780}
+.map-key ul {padding-left:22px;margin:10px 0}
+.map-key p {margin:0;text-align:left}
