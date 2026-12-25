@@ -50,8 +50,8 @@ function update() {
   if (window.scrollY+innerHeight >= document.documentElement.scrollHeight-2) i = steps.length-1
   if (activeIndex === i) return
   activeIndex = i
-  point(prev,steps[i-1],'Предыдущий раздел')
-  point(next,steps[i+1],'Следующий раздел')
+  point(prev,steps[i-1],prev.getAttribute('aria-label'))
+  point(next,steps[i+1],next.getAttribute('aria-label'))
   for (const link of menus[0].querySelectorAll('a')) {
     if (link.hash === '#'+steps[i].id) link.setAttribute('aria-current','location')
     else link.removeAttribute('aria-current')
@@ -59,3 +59,34 @@ function update() {
 }
 for (const event of ['scroll','resize','load','hashchange']) window.addEventListener(event,update,{passive:true})
 update()
+
+// Keep the relative reading position between matching anchors in both editions.
+const languageLink = bar.querySelector('.languages a[href]')
+const markers = [document.body, ...document.querySelectorAll('main [id]')]
+function positions() {
+  return markers.map(node => ({
+    id: node.id,
+    y: node === document.body ? 0 : Math.max(0, node.getBoundingClientRect().top + scrollY - 58)
+  })).sort((a,b) => a.y-b.y)
+}
+function prepareSwitch() {
+  const points = positions()
+  const index = points.findLastIndex(p => p.y <= scrollY + 1)
+  const start = points[index]
+  const end = points[index+1]?.y ?? document.documentElement.scrollHeight
+  const fraction = Math.max(0,(scrollY-start.y)/Math.max(1,end-start.y))
+  languageLink.hash = start.id
+  languageLink.search = fraction > 0.002 ? '?pos='+fraction.toFixed(5) : ''
+}
+languageLink.addEventListener('pointerdown',prepareSwitch)
+languageLink.addEventListener('click',prepareSwitch)
+window.addEventListener('load', () => {
+  const fraction = Number(new URLSearchParams(location.search).get('pos'))
+  if (!(fraction > 0 && fraction <= 1)) return
+  const points = positions()
+  const i = points.findIndex(p => '#'+p.id === location.hash)
+  if (i < 0) return
+  const end = points[i+1]?.y ?? document.documentElement.scrollHeight
+  history.replaceState(null,'',location.pathname+location.hash)
+  requestAnimationFrame(() => scrollTo(0,points[i].y+fraction*(end-points[i].y)))
+})

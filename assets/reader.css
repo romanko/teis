@@ -23,10 +23,10 @@ main a[id]:empty {display:inline-block;width:0;height:1px;vertical-align:top}
 main>img.title {display:block;margin:0 auto 30px}
 main .formula {max-width:100%}
 @media(max-width:780px){
- nav .pdf {display:none}
+ nav a.pdf:any-link {display:none}
  nav a:any-link,nav summary {padding-inline:10px}
 }
-@media(max-width:655px){
+@media(max-width:850px){
  .mobile {display:block;color:white;font:inherit;border:none;background:transparent;padding:14px;line-height:18px}
  nav .menu {display:none}
  nav.expanded {flex-wrap:wrap}
@@ -47,7 +47,18 @@ main .formula {max-width:100%}
 main img {height:auto}
 nav .step[aria-disabled] {display:block;padding:14px 13px;line-height:18px}
 @media (max-width:780px) {nav .step[aria-disabled] {padding-inline:10px}}
-@media (max-width:655px) {
+@media (max-width:850px) {
  nav:not(:has(.mobile)) {flex-wrap:wrap}
  nav:not(:has(.mobile)) .menu {display:block}
+}
+.languages {display:flex;align-items:center;margin-left:auto}
+.languages a {padding:14px 8px;line-height:18px}
+.languages [aria-current] {color:#ffb36b}
+#prev {margin-left:6px}
+@media(max-width:850px){
+ nav a.pdf:any-link {display:none}
+ .languages a,nav .languages a:any-link {padding-inline:7px}
+}
+@media(max-width:360px){
+ nav a:any-link,nav .step[aria-disabled],.mobile {padding-inline:7px}
 }
