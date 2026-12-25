@@ -2,7 +2,7 @@ const bar = document.querySelector('nav')
 const menus = [...bar.querySelectorAll('.menu')]
 const button = document.createElement('button')
 button.className = 'mobile'
-button.textContent = '☰ Меню'
+button.textContent = document.documentElement.lang === 'en' ? '☰ Menu' : '☰ Меню'
 button.setAttribute('aria-expanded','false')
 bar.querySelector('.home').after(button)
 function closeMenu() {
@@ -60,8 +60,8 @@ function update() {
 for (const event of ['scroll','resize','load','hashchange']) window.addEventListener(event,update,{passive:true})
 update()
 
-// Keep the relative reading position between matching anchors in both editions.
-const languageLink = bar.querySelector('.languages a[href]')
+// Keep the relative reading position between matching anchors in editions.
+const languageLinks = bar.querySelectorAll('.languages a')
 const markers = [document.body, ...document.querySelectorAll('main [id]')]
 function positions() {
   return markers.map(node => ({
@@ -69,7 +69,8 @@ function positions() {
     y: node === document.body ? 0 : Math.max(0, node.getBoundingClientRect().top + scrollY - 58)
   })).sort((a,b) => a.y-b.y)
 }
-function prepareSwitch() {
+function prepareSwitch({currentTarget: languageLink}) {
+  if (!languageLink.hasAttribute("href")) return
   const points = positions()
   const index = points.findLastIndex(p => p.y <= scrollY + 1)
   const start = points[index]
@@ -78,8 +79,13 @@ function prepareSwitch() {
   languageLink.hash = start.id
   languageLink.search = fraction > 0.002 ? '?pos='+fraction.toFixed(5) : ''
 }
-languageLink.addEventListener('pointerdown',prepareSwitch)
-languageLink.addEventListener('click',prepareSwitch)
+for (const link of languageLinks) {
+  link.addEventListener('pointerdown',prepareSwitch)
+  link.addEventListener('click',event => {
+    prepareSwitch(event)
+    try { localStorage.setItem('teis.language',link.hreflang) } catch {}
+  })
+}
 window.addEventListener('load', () => {
   const fraction = Number(new URLSearchParams(location.search).get('pos'))
   if (!(fraction > 0 && fraction <= 1)) return

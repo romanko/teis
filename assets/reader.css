@@ -66,3 +66,8 @@ nav .step[aria-disabled] {display:block;padding:14px 13px;line-height:18px}
 .map-key summary {cursor:pointer;color:#164780}
 .map-key ul {padding-left:22px;margin:10px 0}
 .map-key p {margin:0;text-align:left}
+@media(max-width:380px){
+  nav .languages a,nav .languages a:any-link {padding-inline:5px}
+  nav .step,nav .step:any-link,nav .step[aria-disabled] {padding-inline:6px}
+  #prev {margin-left:0}
+}
