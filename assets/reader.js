@@ -31,35 +31,6 @@ document.addEventListener('keydown', e => {
   else current?.focus()
   closeMenu()
 })
-const steps = ['top','preface','content','introduction','toc-1','toc-2','toc-3','toc-4','toc-5','conclusion','appendix-a','appendix-b','appendix-c','appendix-d','appendix-e','tm','dtm','toc-end'].map(id => document.getElementById(id))
-const prev = document.getElementById('prev')
-const next = document.getElementById('next')
-function point(link, section, label) {
-  if (section) {
-    link.href = '#'+section.id
-    link.removeAttribute('aria-disabled')
-  } else {
-    link.removeAttribute('href')
-    link.setAttribute('aria-disabled','true')
-  }
-  link.title = label
-}
-let activeIndex = -1
-function update() {
-  let i = steps.findLastIndex(node => node.getBoundingClientRect().top <= 85)
-  if (window.scrollY+innerHeight >= document.documentElement.scrollHeight-2) i = steps.length-1
-  if (activeIndex === i) return
-  activeIndex = i
-  point(prev,steps[i-1],prev.getAttribute('aria-label'))
-  point(next,steps[i+1],next.getAttribute('aria-label'))
-  for (const link of menus[0].querySelectorAll('a')) {
-    if (link.hash === '#'+steps[i].id) link.setAttribute('aria-current','location')
-    else link.removeAttribute('aria-current')
-  }
-}
-for (const event of ['scroll','resize','load','hashchange']) window.addEventListener(event,update,{passive:true})
-update()
-
 // Keep the relative reading position between matching anchors in editions.
 const languageLinks = bar.querySelectorAll('.languages a')
 const markers = [document.body, ...document.querySelectorAll('main [id]')]
@@ -75,7 +46,7 @@ function prepareSwitch({currentTarget: languageLink}) {
   const index = points.findLastIndex(p => p.y <= scrollY + 1)
   const start = points[index]
   const end = points[index+1]?.y ?? document.documentElement.scrollHeight
-  const fraction = Math.max(0,(scrollY-start.y)/Math.max(1,end-start.y))
+  const fraction = Math.min(1, Math.max(0,(scrollY-start.y)/Math.max(1,end-start.y)))
   languageLink.hash = start.id
   languageLink.search = fraction > 0.002 ? '?pos='+fraction.toFixed(5) : ''
 }
@@ -96,3 +67,79 @@ window.addEventListener('load', () => {
   history.replaceState(null,'',location.pathname+location.hash)
   requestAnimationFrame(() => scrollTo(0,points[i].y+fraction*(end-points[i].y)))
 })
+
+const lang = document.documentElement.lang
+const partNumber = Number(document.documentElement.dataset.part)
+const strings = {
+  uk:['Продовжити читання','Збільшити рисунок','Закрити','Відкрити оригінал'],
+  ru:['Продолжить чтение','Увеличить рисунок','Закрыть','Открыть оригинал'],
+  en:['Continue reading','Enlarge image','Close','Open original']
+}[lang]
+const pathFor = n => n ? 'part-'+n+'.html' : 'index.html'
+const sections = [...menus[0].querySelectorAll('a[href^="#"]')]
+const boundaries = sections.map(a => [a,document.getElementById(a.hash.slice(1))]).filter(pair => pair[1])
+function indicate() {
+  const current = boundaries.filter(([,node]) => node.getBoundingClientRect().top <= 84).at(-1)
+  for (const [a] of boundaries) {
+    if (current?.[0] === a) a.setAttribute('aria-current','location')
+    else a.removeAttribute('aria-current')
+  }
+}
+function bookmark() {
+  if (scrollY < 75 && !partNumber) return
+  const list = positions()
+  const i = list.findLastIndex(p => p.y <= scrollY + 1)
+  if (i < 0) return
+  const p = list[i]
+  const end = list[i+1]?.y ?? document.documentElement.scrollHeight
+  const fraction = Math.max(0,Math.min(1,(scrollY-p.y)/Math.max(1,end-p.y)))
+  try { localStorage.setItem('teis.reading', JSON.stringify({partNumber,id:p.id,fraction})) } catch {}
+}
+if (!partNumber) {
+  try {
+    const b = JSON.parse(localStorage.getItem('teis.reading'))
+    if (b && Number.isInteger(b.partNumber) && b.partNumber >= 0 && b.partNumber <= 6 &&
+        /^[a-z0-9-]+$/.test(b.id) && b.fraction >= 0 && b.fraction <= 1) {
+      const a = document.createElement('a')
+      a.href = pathFor(b.partNumber)+'?pos='+Number(b.fraction).toFixed(5)+'#'+b.id
+      a.textContent = strings[0]+' →'
+      document.querySelector('.book-files').prepend(a)
+    }
+  } catch {}
+}
+let delay
+addEventListener('scroll', () => {
+  clearTimeout(delay)
+  delay = setTimeout(()=>{indicate();bookmark()},180)
+},{passive:true})
+addEventListener('pagehide',bookmark)
+addEventListener('load',indicate)
+
+const viewer = document.createElement('dialog')
+viewer.className='viewer'
+viewer.innerHTML='<div><a target="_blank" rel="noopener"></a><button type="button"></button></div><figure><img alt=""></figure>'
+const original = viewer.querySelector('a')
+const close = viewer.querySelector('button')
+const picture = viewer.querySelector('img')
+close.textContent = strings[2]+' ×'
+original.textContent = strings[3]+' ↗'
+close.onclick = () => viewer.close()
+viewer.onclick = e => { if (e.target === viewer) viewer.close() }
+picture.onclick = () => picture.classList.toggle('actual')
+document.body.append(viewer)
+for (const image of document.querySelectorAll('main img')) {
+  image.tabIndex=0
+  image.role='button'
+  image.setAttribute('aria-label',strings[1]+' · '+image.alt)
+  function open() {
+    picture.classList.remove('actual')
+    original.href=picture.src=image.src
+    picture.alt=image.alt
+    viewer.setAttribute('aria-label',image.alt || strings[1])
+    viewer.showModal()
+    viewer.querySelector('figure').scrollTo(0,0)
+    close.focus()
+  }
+  image.onclick=open
+  image.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}
+}

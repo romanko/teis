@@ -71,3 +71,44 @@ nav .step[aria-disabled] {display:block;padding:14px 13px;line-height:18px}
   nav .step,nav .step:any-link,nav .step[aria-disabled] {padding-inline:6px}
   #prev {margin-left:0}
 }
+
+/* Sequential lower base and upper exponent, as typeset in the book. */
+main .book-order {display:inline;white-space:nowrap;vertical-align:baseline}
+main .book-order sub,main .book-order sup {display:inline;position:static;line-height:0;font-size:.72em}
+main .book-order sub {vertical-align:sub}
+main .book-order sup {vertical-align:super;margin-left:.16em}
+main img.portrait {width:min(35%,205px);margin:0 0 18px 24px}
+main img.accelerator {width:min(100%,270px)}
+main img {cursor:zoom-in}
+main img:focus-visible {outline:3px solid #154b83}
+main section {display:flow-root;min-height:0;padding-bottom:48px}
+main section p,main li {line-height:1.48}
+main .book-files,main .turn {display:flex;flex-wrap:wrap;gap:10px;font:bold 16px/1.3 Arial,sans-serif}
+main .book-files a,main .turn a {padding:10px 14px;color:#164780;background:#fff;border:1px solid #b2c5d8;border-radius:5px}
+main .book-files a:first-child {color:white;background:#174879;border-color:#174879}
+main .turn {justify-content:space-between;margin:16px 0 30px}
+.viewer {width:96vw;max-width:96vw;max-height:96dvh;border:0;border-radius:7px;background:white;padding:0}
+.viewer::backdrop {background:#0c182dd9}
+.viewer div {display:flex;justify-content:space-between;padding:9px 14px;align-items:center;background:#192638}
+.viewer div a,.viewer button {font:bold 15px/1.5 Arial,sans-serif;color:white;cursor:pointer}
+.viewer button {border:none;background:none;padding:5px 9px}
+.viewer figure {margin:0;overflow:auto;max-height:calc(94dvh - 60px);overscroll-behavior:contain}
+.viewer img {display:block;margin:auto;max-width:100%;max-height:calc(94dvh - 60px);cursor:zoom-in}
+.viewer img.actual {max-width:none;max-height:none;cursor:zoom-out}
+body:has(dialog[open]) {overflow:hidden}
+@media(max-width:600px){
+ main .turn {gap:4px;padding-inline:6px}
+ main .turn a {font-size:14px;padding:10px 8px}
+ main .book-files {margin-top:14px}
+ main section {padding-bottom:22px}
+}
+@media print {.turn,.book-files,dialog {display:none!important}}
+main .book-number {white-space:nowrap}
+main .unit-text {margin-inline-start:.12em}
+@media(max-width:600px) {
+ main p,main li {text-align:start;hyphens:auto}
+ main .tm-caption {text-align:right}
+ main .dtm-caption {text-align:center}
+ main h1 {padding-block:22px;margin-block:1em}
+}
+@media print {main .book-files,main .turn {display:none}}
