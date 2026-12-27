@@ -77,7 +77,8 @@ main .book-order {display:inline;white-space:nowrap;vertical-align:baseline}
 main .book-order sub,main .book-order sup {display:inline;position:static;line-height:0;font-size:.72em}
 main .book-order sub {vertical-align:sub}
 main .book-order sup {vertical-align:super;margin-left:.16em}
-main img.portrait {width:min(35%,205px);margin:0 0 18px 24px}
+main img.portrait {width:min(50%,420px);margin:0 0 16px 24px}
+@media(max-width:650px){main img.portrait {display:block;float:none;width:100%;margin:0 auto 16px}}
 main img.accelerator {width:min(100%,270px)}
 main img {cursor:zoom-in}
 main img:focus-visible {outline:3px solid #154b83}
