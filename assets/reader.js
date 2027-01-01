@@ -54,7 +54,6 @@ for (const link of languageLinks) {
   link.addEventListener('pointerdown',prepareSwitch)
   link.addEventListener('click',event => {
     prepareSwitch(event)
-    try { localStorage.setItem('teis.language',link.hreflang) } catch {}
   })
 }
 window.addEventListener('load', () => {
@@ -122,7 +121,7 @@ const original = viewer.querySelector('a')
 const close = viewer.querySelector('button')
 const picture = viewer.querySelector('img')
 close.textContent = strings[2]+' ×'
-original.textContent = strings[3]+' ↗'
+original.textContent = strings[3]
 close.onclick = () => viewer.close()
 viewer.onclick = e => { if (e.target === viewer) viewer.close() }
 picture.onclick = () => picture.classList.toggle('actual')

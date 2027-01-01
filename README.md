@@ -1,20 +1,29 @@
-# Теорія експансій інформаційних систем
+[![TEIS · Theory of Expansions of Information Systems](assets/profile/teis-en.jpg)](https://romanko.github.io/teis/en/)
 
-[Онлайн-видання](https://romanko.github.io/teis/) Вадима Романька. Книга доступна українською, англійською та російською. Кожна мова має сім сторінок. Вступ і зміст розміщені в `index.html`, розділи 1–5 мають окремі сторінки, а висновок, додатки, лист Ілону Маску та переліки моделей і діаграм містяться в `part-6.html`.
+[**Read TEIS**](https://romanko.github.io/teis/en/) · **`EN`** [UA](README.uk.md) [RU](README.ru.md)
 
-## Читання
+In *Theory of Expansions of Information Systems*, **Vadym Romanko** traces the development of information systems from the origins of life on Earth to a possible encounter between two civilizations in the Milky Way.
 
-Початкова сторінка враховує ручний вибір, потім мови браузера. Резервна мова — англійська. Перемикач UA / EN / RU зберігає місце читання. Вибір мови та остання позиція зберігаються локально в браузері. Старі адреси з фрагментами відкривають відповідні сторінки. Зберігайте однакові ідентифікатори розділів, моделей і діаграм у трьох мовних версіях.
+[DTM 1.3 in the book](https://romanko.github.io/teis/en/part-1.html#dtm-1-3) · [Interactive diagram](https://romanko.github.io/en/#dtm)
 
-## Матеріали
+**PDF · A5**<br>
+[English 2.13](pdf/TEIS-EN-v2.13.pdf) · [Українська 2.17](pdf/TEIS-UK-v2.17.pdf) · [Русский 2.13](pdf/TEIS-RU-v2.13.pdf)
 
-- [Українська книга 2.17](pdf/TEIS-UK-v2.17.pdf) — літературна редакція розділів і додатків.
-- [English 2.13](pdf/TEIS-EN-v2.13.pdf) — американська англійська, формат А5.
-- [Русский 2.13](pdf/TEIS-RU-v2.13.pdf) — формат А5.
-- [Архівна редакція](pdf/TEIS.pdf) збережена за попередньою адресою.
-- Оригінальні ілюстрації з Word зібрано в `images/book/`. Мовні версії рисунків збережено в `images/uk/` та `images/en/`.
-- У записі чисел основа 10 іде нижнім індексом, показник праворуч від неї — верхнім. Для цього використано клас `book-order`.
+[Russian edition on Lulu · ISBN 9781329898219](https://www.lulu.com/shop/vadim-romanko/теория-экспансий-информационных-систем/ebook/product-22564272.html)
 
-## Публікація
+The online reader remembers your language and place. A language change takes you to the same passage. The letter to Elon Musk is a later addition to the website, separate from the book.
 
-GitHub Pages публікує статичні файли з кореня гілки main. Для локальної перевірки запустіть `python3 -m http.server 8000` з кореня репозиторію. Зовнішні матеріали Mars Society потребують інтернету.
+<details>
+<summary>Edition files and local preview</summary>
+
+Each edition has seven HTML pages. The introduction and contents are in `index.html`, chapters 1–5 have their own pages, and `part-6.html` holds the conclusion, appendices, letter and indexes of models and diagrams.
+
+A manual language selection takes priority over browser preferences. English is the fallback. Keep section, model and diagram IDs identical across languages so older fragment links continue to work. Original figures are in `images/book/`, with localizations in `images/uk/` and `images/en/`. The `book-order` class places the exponent to the right of the subscript base 10.
+
+GitHub Pages serves the root of `main`. Run `python3 -m http.server 8000` there and open `http://localhost:8000/`. External Mars Society links require internet access.
+
+[Archived PDF](pdf/TEIS.pdf)
+
+</details>
+
+<sub>[All projects](https://romanko.github.io/en/) · [Vadym Romanko](https://github.com/romanko) · [Banner credits](CREDITS.md)</sub>

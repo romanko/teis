@@ -1,13 +1,9 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Theory of Expansions of Information Systems</title>
+<script src="assets/language.js"></script>
 <script>
-const supported = ['uk','en','ru']
-let preferred
-try { preferred = localStorage.getItem('teis.language') } catch {}
-const languages = navigator.languages?.length ? navigator.languages : [navigator.language]
-const detected = languages.map(tag => (tag || '').toLowerCase().split(/[-_]/)[0]).find(lang => supported.includes(lang))
-const lang = supported.includes(preferred) ? preferred : detected || 'en'
+const lang = portalLanguage.preferred()
 location.replace(lang+'/index.html'+location.search+location.hash)
 </script>
 <a href="en/index.html">English</a> · <a lang="uk" href="uk/index.html">Українська</a> · <a lang="ru" href="ru/index.html">Русский</a></html>

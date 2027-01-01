@@ -53,7 +53,10 @@ nav .step[aria-disabled] {display:block;padding:14px 13px;line-height:18px}
 }
 .languages {display:flex;align-items:center;margin-left:auto}
 .languages a {padding:14px 8px;line-height:18px}
-.languages [aria-current] {color:#ffb36b}
+nav .languages a {color:#adb4bc;font-weight:500}
+nav .languages a[aria-current] {color:#e0e3e7;background:#adb5bd24;font-weight:700;border-radius:5px}
+nav .languages a:any-link:is(:hover,:focus-visible) {color:#f0f1f3;background:#adb5bd17;border-radius:5px}
+nav .languages a:focus-visible {outline-color:#bec5cd}
 #prev {margin-left:6px}
 @media(max-width:850px){
  nav a.pdf:any-link {display:none}
